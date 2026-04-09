@@ -1,0 +1,72 @@
+<div class="navbar">
+  <a routerLink="/">
+    <img [src]="storeService.assets.logo" alt="" class="logo" />
+  </a>
+
+  <ul class="navbar-menu">
+    <a
+      routerLink="/"
+      (click)="setMenu('Home')"
+      [ngClass]="{ active: activeMenu === 'Home' }"
+      >Home</a
+    >
+
+    <a
+      href="#explore-menu"
+      (click)="setMenu('Menu')"
+      [ngClass]="{ active: activeMenu === 'Menu' }"
+      >Menu</a
+    >
+
+    <!-- <a
+      href="#app-download"
+      (click)="setMenu('Mobile-app')"
+      [ngClass]="{ active: activeMenu === 'Mobile-app' }"
+      >Mobile-app</a
+    > -->
+
+    <a
+      href="#footer"
+      (click)="setMenu('Contact us')"
+      [ngClass]="{ active: activeMenu === 'Contact us' }"
+      >Contact us</a
+    >
+  </ul>
+
+  <div class="navbar-right">
+    <img [src]="storeService.assets.search_icon" alt="" />
+
+    <div class="navbar-search-icon">
+      <a (click)="handleCartClick()">
+        <img [src]="storeService.assets.basket_icon" alt="" />
+      </a>
+      <div
+        [ngClass]="storeService.getTotalCartAmount() === 0 ? '' : 'dot'"
+      ></div>
+    </div>
+
+    <button
+      *ngIf="!storeService.token; else profileTemplate"
+      (click)="onSignInClick()"
+    >
+      Sign in
+    </button>
+
+    <ng-template #profileTemplate>
+      <div class="navbar-profile">
+        <img [src]="storeService.assets.profile_icon" alt="" />
+        <ul class="nav-profile-dropdown">
+          <li (click)="navigateToOrders()">
+            <img [src]="storeService.assets.bag_icon" alt="" />
+            <p>Order</p>
+          </li>
+          <hr />
+          <li (click)="logout()">
+            <img [src]="storeService.assets.logout_icon" alt="" />
+            <p>Logout</p>
+          </li>
+        </ul>
+      </div>
+    </ng-template>
+  </div>
+</div>

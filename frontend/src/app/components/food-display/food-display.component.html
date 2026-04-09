@@ -1,0 +1,19 @@
+<div class="food-display" id="food-display">
+  <h2>Top dishes near you</h2>
+
+  <div class="food-display-list">
+    @for (item of food_list; track item._id) { @if (category === 'All' ||
+    category === item.category) {
+    <app-food-item
+      [id]="item._id"
+      [name]="item.name"
+      [description]="item.description"
+      [price]="item.price"
+      [image]="item.image"
+    >
+    </app-food-item>
+    } } @empty {
+    <p>Loading dishes...</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="list add flex-col">
+  <p class="allfood">All Food List</p>
+
+  <div class="list-table">
+    <div class="list-table-format title">
+      <b>Image</b>
+      <b>Name</b>
+      <b>Category</b>
+      <b>Price</b>
+      <b>Action</b>
+    </div>
+
+    <div *ngFor="let item of list" class="list-table-format">
+      <img [src]="url + '/images/' + item.image" alt="{{ item.name }}" />
+      <p>{{ item.name }}</p>
+      <p>{{ item.category }}</p>
+      <p>₹{{ item.price }}</p>
+
+      <div class="action-container">
+        <b (click)="openEditModal(item)" class="cursor edit-btn">Edit</b>
+        <b (click)="removeFood(item._id)" class="cursor remove-btn">x</b>
+      </div>
+
+      <div class="modal-overlay" *ngIf="showModal">
+        <div class="modal-content">
+          <h3>Update Food Item</h3>
+          <hr />
+          <div class="modal-inputs">
+            <input
+              type="number"
+              [(ngModel)]="selectedFood.price"
+              placeholder="Enter new price"
+            />
+          </div>
+
+          <div class="modal-actions">
+            <button
+              class="btn-save"
+              (click)="updateFood()"
+              [disabled]="selectedFood.price < 100"
+            >
+              Update Price
+            </button>
+            <button class="btn-cancel" (click)="showModal = false">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

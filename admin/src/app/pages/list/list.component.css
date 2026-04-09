@@ -1,0 +1,120 @@
+.list-table-format {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 0.5fr;
+  align-items: center;
+  margin-left: 350px;
+  margin-right: 35px;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid #cacaca;
+  font-size: 13px;
+}
+.allfood {
+  margin-left: 400px;
+  font-weight: bolder;
+  margin-top: 200px;
+}
+.list-table-format.title {
+  background-color: #f9f9f9;
+}
+.list-table-format img {
+  width: 50px;
+}
+.cursor {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .list-table-format {
+    grid-template-columns: 1fr 3fr 1fr;
+    gap: 15px;
+  }
+  .list-table-format.title {
+    display: none;
+  }
+}
+.action-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.edit-btn {
+  color: #101961; /* Blue color for edit */
+  font-size: 14px;
+}
+
+.remove-btn {
+  color: red;
+  font-size: 18px;
+}
+
+.cursor {
+  cursor: pointer;
+}
+/* Modal background overlay */
+/* Modal background overlay - FIXED FOR TRANSPARENCY */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+
+  /* Yahan 0.3 opacity rakhi hai taaki halka dikhe (Tarsmeet) */
+  /* background-color: rgba(0, 0, 0, 0.3) !important; */
+
+  /* Blur effect peeche ke content ko premium look deta hai */
+  /* backdrop-filter: blur(4px); */
+  /* -webkit-backdrop-filter: blur(4px); Safari support */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Isse increase kiya taaki koi overlap na ho */
+}
+
+/* Isse box thoda utha hua dikhega */
+.modal-content {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  border: none;
+  position: relative;
+  z-index: 10001;
+}
+
+.modal-inputs input,
+.modal-inputs select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.btn-save {
+  background-color: #ff6347; /* Tomato */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-save:disabled {
+  background-color: #ccc;
+}
+.btn-cancel {
+  margin-left: 10px;
+  background-color: #eee;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}

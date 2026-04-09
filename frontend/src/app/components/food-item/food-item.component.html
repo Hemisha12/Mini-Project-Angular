@@ -1,0 +1,43 @@
+<div class="food-item">
+  <div class="food-item-img-container">
+    <img
+      class="food-item-image"
+      [src]="storeService.url + '/images/' + image"
+      alt="{{ name }}"
+    />
+
+    <div *ngIf="!storeService.cartItems[id]; else counter">
+      <img
+        class="add"
+        (click)="storeService.addToCart(id)"
+        [src]="storeService.assets.add_icon_white"
+        alt="Add"
+      />
+    </div>
+
+    <ng-template #counter>
+      <div class="food-item-counter">
+        <img
+          (click)="storeService.removeFromCart(id)"
+          [src]="storeService.assets.remove_icon_red"
+          alt="Remove"
+        />
+        <p>{{ storeService.cartItems[id] }}</p>
+        <img
+          (click)="storeService.addToCart(id)"
+          [src]="storeService.assets.add_icon_green"
+          alt="Add"
+        />
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="food-item-info">
+    <div class="food-item-name-rating">
+      <p>{{ name }}</p>
+      <img [src]="storeService.assets.rating_starts" alt="Rating" />
+    </div>
+    <p class="food-item-desc">{{ description }}</p>
+    <p class="food-item-price">₹{{ price }}</p>
+  </div>
+</div>

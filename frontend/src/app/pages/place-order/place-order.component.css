@@ -1,0 +1,153 @@
+/* .place-order {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 50px;
+  margin-top: 100px;
+}
+.place-order-left {
+  width: 100%;
+  max-width: max(30%, 500px);
+}
+.place-order-left .title {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+.place-order-left input {
+  margin-bottom: 15px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c5c5c5;
+  border-radius: 4px;
+  outline-color: #051d40;
+}
+.place-order-left .multi-fields {
+  display: flex;
+  gap: 10px;
+}
+.place-order-right {
+  width: 100%;
+  max-width: max(40%, 500px);
+}
+.place-order .cart-total button {
+  margin-top: 30px;
+} */
+/* Container ko flexible banayein */
+.place-order {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 50px;
+  margin: 80px auto;
+  width: 90%;
+}
+
+/* Left Side Fix */
+.place-order-left {
+  flex: 1; /* Ye space cover karega */
+  max-width: 500px;
+}
+
+.place-order-left .title {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #051d40;
+}
+
+/* Inputs ki width fix */
+.place-order-left input {
+  width: 100% !important;
+  box-sizing: border-box; /* Padding se width na badhe */
+  margin-bottom: 15px;
+  padding: 12px;
+  border: 1px solid #c5c5c5;
+  border-radius: 4px;
+}
+
+/* Multi-fields alignment */
+.place-order-left .multi-fields {
+  display: flex !important;
+  gap: 15px;
+}
+
+.place-order-left .multi-fields input {
+  width: 50%; /* Do inputs ke liye half width */
+}
+/* Right Side (Cart Totals) - image_ad37af jaisa banane ke liye */
+.place-order-right {
+  width: 90%;
+  max-width: 450px; /* Thoda width badhaya */
+  background-color: white; /* Very light gray */
+  padding: 20px; /* Spacing badhayi */
+  margin-left: 100px;
+}
+
+.cart-total h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #051d40;
+}
+/* Har row ke beech ka vertical gap kam karne ke liye */
+.cart-total-details {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0; /* Pehle 15px ya 10px tha, ise kam karke 5px karein */
+  color: #555;
+  font-size: 16px;
+}
+
+/* Horizontal line (hr) ke upar-niche ka space khatam karne ke liye */
+.cart-total hr {
+  border: 0;
+  border-top: 1px solid #eee;
+  margin: 5px 0; /* Margin ko 5px ya 2px karein space kam karne ke liye */
+}
+
+/* Agar container ke andar extra padding hai toh use bhi set karein */
+.cart-total {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Purana gap 20px ya 30px hoga, ise 10px kar dein */
+}
+
+/* Total bold text ke liye */
+.cart-total-details b {
+  color: #000;
+  padding-top: 5px; /* Sirf Total ke upar thoda gap dene ke liye */
+}
+
+/* Button Styling (Exactly like image_ad37af) */
+.place-order .cart-total button {
+  width: 60%;
+  background-color: #051d40;
+  color: white;
+  padding: 15px; /* Padding badhayi taaki button bada lage */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase; /* Professional look */
+  letter-spacing: 1px;
+  margin-top: 40px;
+  transition: all 0.3s ease;
+}
+
+.place-order .cart-total button:hover {
+  background-color: #0a2d5e;
+  transform: translateY(-2px); /* Slight lift on hover */
+}
+
+/* Responsive Fix */
+@media (max-width: 900px) {
+  .place-order {
+    flex-direction: column;
+    gap: 80px;
+    margin-top: 50px;
+  }
+  .place-order-left,
+  .place-order-right {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,29 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 98%;
+  height: 150px;
+  z-index: 1000; /* ensures navbar stays above other elements */
+  background: white; /* or your preferred background */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* optional shadow */
+  padding: 0 20px;
+}
+.logo {
+  width: 10%;
+  height: 100%;
+}
+.navbar .profile {
+  width: 40px;
+}
+.logout-btn {
+  padding: 8px 15px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

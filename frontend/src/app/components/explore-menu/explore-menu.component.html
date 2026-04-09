@@ -1,0 +1,26 @@
+<div class="explore-menu" id="explore-menu">
+  <h1>Explore our menu</h1>
+  <p class="explore-menu-text">
+    Choose from a diverse menu featuring a delectable array of dishes crafted
+    with the finest ingredients and culinary expertise. Our mission is to
+    satisfy your cravings and elevate your dining experience, one delicious meal
+    at a time.
+  </p>
+
+  <div class="explore-menu-list">
+    @for (item of menu_list; track item.menu_name) {
+    <div
+      class="explore-menu-list-item"
+      (click)="selectCategory(item.menu_name)"
+    >
+      <img
+        [src]="item.menu_image"
+        [class.active]="category === item.menu_name"
+        alt="{{ item.menu_name }}"
+      />
+      <p>{{ item.menu_name }}</p>
+    </div>
+    }
+  </div>
+  <hr />
+</div>

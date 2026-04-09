@@ -1,0 +1,105 @@
+<form (ngSubmit)="placeOrder()" class="place-order">
+  <div class="place-order-left">
+    <p class="title">Delivery Information</p>
+    <div class="multi-fields">
+      <input
+        name="firstName"
+        [(ngModel)]="data.firstName"
+        type="text"
+        placeholder="First Name"
+        required
+      />
+      <input
+        name="lastName"
+        [(ngModel)]="data.lastName"
+        type="text"
+        placeholder="Last Name"
+        required
+      />
+    </div>
+    <input
+      name="email"
+      [(ngModel)]="data.email"
+      type="email"
+      placeholder="Email Address"
+      required
+    />
+    <input
+      name="street"
+      [(ngModel)]="data.street"
+      type="text"
+      placeholder="Street"
+      required
+    />
+    <div class="multi-fields">
+      <input
+        name="city"
+        [(ngModel)]="data.city"
+        type="text"
+        placeholder="City"
+        required
+      />
+      <input
+        name="state"
+        [(ngModel)]="data.state"
+        type="text"
+        placeholder="State"
+        required
+      />
+    </div>
+    <div class="multi-fields">
+      <input
+        name="zipcode"
+        [(ngModel)]="data.zipcode"
+        type="text"
+        placeholder="Zip Code"
+        required
+      />
+      <input
+        name="country"
+        [(ngModel)]="data.country"
+        type="text"
+        placeholder="Country"
+        required
+      />
+    </div>
+    <input
+      name="phone"
+      [(ngModel)]="data.phone"
+      type="text"
+      placeholder="Phone"
+      minlength="10"
+      maxlength="10"
+      required
+    />
+  </div>
+
+  <div class="place-order-right">
+    <div class="cart-total">
+      <h2>Cart Totals</h2>
+      <div>
+        <div class="cart-total-details">
+          <p>Subtotal</p>
+          <p>₹{{ storeService.getTotalCartAmount() }}</p>
+        </div>
+        <hr />
+        <div class="cart-total-details">
+          <p>Delivery Fee</p>
+          <p>₹{{ storeService.getTotalCartAmount() === 0 ? 0 : 20 }}</p>
+        </div>
+        <hr />
+        <div class="cart-total-details">
+          <b>Total</b>
+          <b
+            >₹{{
+              storeService.getTotalCartAmount() === 0
+                ? 0
+                : storeService.getTotalCartAmount() + 20
+            }}</b
+          >
+        </div>
+      </div>
+      <button type="submit">PROCEED TO PAYMENT</button>
+    </div>
+  </div>
+</form>

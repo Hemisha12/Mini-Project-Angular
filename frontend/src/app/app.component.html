@@ -1,0 +1,12 @@
+<div class="app">
+  <app-login-popup
+    *ngIf="showLogin"
+    (setShowLogin)="showLogin = $event"
+  ></app-login-popup>
+  <app-navbar (showLogin)="showLogin = true"></app-navbar>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,11 @@
+<app-navbar
+  *ngIf="!router.url.includes('/login') && router.url !== '/'"
+></app-navbar>
+
+<div [class.app-content]="!router.url.includes('/login') && router.url !== '/'">
+  <app-sidebar
+    *ngIf="!router.url.includes('/login') && router.url !== '/'"
+  ></app-sidebar>
+
+  <router-outlet></router-outlet>
+</div>

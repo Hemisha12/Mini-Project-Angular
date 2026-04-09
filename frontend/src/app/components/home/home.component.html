@@ -1,0 +1,7 @@
+<app-header></app-header>
+<app-explore-menu
+  [category]="currentCategory"
+  (categoryChange)="currentCategory = $event"
+>
+</app-explore-menu>
+<app-food-display [category]="currentCategory"></app-food-display>

@@ -1,0 +1,107 @@
+.cart {
+  margin-top: 100px;
+}
+
+.cart-items-title {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr 0.5fr;
+  align-items: center;
+  color: grey;
+  font-size: max(1vw, 12px);
+}
+.cart-items-item {
+  margin: 10px 0px;
+  color: black;
+}
+.cart-items-item img {
+  width: 50px;
+}
+.cart hr {
+  height: 1px;
+  background-color: #e2e2e2;
+  border: none;
+}
+.cart-items-item .cross {
+  cursor: pointer;
+}
+.cart-bottom {
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  gap: max(12vw, 20px);
+} /* Container ka gap kam karein */
+.cart-total {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Pehle 20px tha, ise kam karke 5px karein */
+}
+
+/* Details ke beech ka vertical space kam karein */
+.cart-total-details {
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+  margin: 2px 0; /* Boht kam margin rakhein */
+}
+
+/* Horizontal line (hr) ke upar-niche ka space kam karein */
+.cart-total hr {
+  margin: 5px 0px; /* Pehle 10px tha, ise 5px kar dein */
+  height: 1px;
+  background-color: #e2e2e2;
+  border: none;
+}
+
+/* Heading aur pehle detail ke beech ka space */
+.cart-total h2 {
+  margin-bottom: 10px;
+}
+
+/* Button ko thoda gap dene ke liye */
+.cart-total button {
+  margin-top: 15px; /* Items compact rahein par button thoda niche ho */
+  border: none;
+  color: white;
+  background-color: #051d40;
+  width: max(15vw, 200px);
+  padding: 12px 0px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cart-promocode {
+  flex: 1;
+}
+.cart-promocode p {
+  color: #555;
+}
+.cart-promocode-input {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #eaeaea;
+  border-radius: 4px;
+}
+.cart-promocode-input input {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding-left: 10px;
+}
+.cart-promocode-input button {
+  width: max(10vw, 150px);
+  padding: 12px 5px;
+  background-color: black;
+  border: none;
+  color: white;
+  border-radius: 4px;
+}
+@media (max-width: 750px) {
+  .cart-bottom {
+    flex-direction: column-reverse;
+  }
+  .cart-promocode {
+    justify-content: start;
+  }
+}

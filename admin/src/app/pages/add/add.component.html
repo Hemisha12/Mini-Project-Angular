@@ -1,0 +1,78 @@
+<div class="add">
+  <p *ngIf="message" [style.color]="message.includes('✅') ? 'green' : 'red'">
+    {{ message }}
+  </p>
+
+  <form class="flex-col" (ngSubmit)="onSubmitHandler()">
+    <div class="add-img-upload">
+      <p>Upload Image</p>
+      <label for="image">
+        <img
+          [src]="imagePreview ? imagePreview : assetService.assets.upload_area"
+          alt=""
+        />
+      </label>
+      <input
+        (change)="onImageChange($event)"
+        type="file"
+        id="image"
+        hidden
+        required
+      />
+    </div>
+
+    <div class="add-product-name flex-col">
+      <p>Product Name</p>
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="data.name"
+        placeholder="Type here"
+        required
+      />
+    </div>
+
+    <div class="add-product-desc flex-col">
+      <p>Product description</p>
+      <textarea
+        name="description"
+        rows="6"
+        [(ngModel)]="data.description"
+        placeholder="Write content here"
+        required
+      ></textarea>
+    </div>
+
+    <div class="add-category-price">
+      <div class="add-category flex-col">
+        <p>Product category</p>
+        <select name="category" [(ngModel)]="data.category">
+          <option value="Salad">Salad</option>
+          <option value="Rolls">Rolls</option>
+          <option value="Deserts">Deserts</option>
+          <option value="Sandwich">Sandwich</option>
+          <option value="Cake">Cake</option>
+          <option value="Pure Veg">Pure Veg</option>
+          <option value="Pasta">Pasta</option>
+          <option value="Noodles">Noodles</option>
+        </select>
+      </div>
+
+      <div class="add-price flex-col">
+        <p>Product price</p>
+        <input
+          type="number"
+          name="price"
+          [(ngModel)]="data.price"
+          placeholder="₹100"
+          min="100"
+          required
+        />
+      </div>
+    </div>
+
+    <button type="submit" class="add-btn" [disabled]="isSubmitting">
+      {{ isSubmitting ? "Adding..." : "ADD" }}
+    </button>
+  </form>
+</div>

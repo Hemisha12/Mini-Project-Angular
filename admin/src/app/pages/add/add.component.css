@@ -1,0 +1,114 @@
+/* .app {
+  display: flex;
+  flex: 1;
+  padding: 20px;
+} */
+.add {
+  width: 100%;
+  padding: 30px;
+  background-color: #f7f8fa;
+  margin-top: 100px;
+}
+
+/* Form container */
+.add form {
+  background: #ffffff;
+  max-width: 650px;
+  padding: 25px;
+  border-radius: 6px;
+  margin-left: 35%;
+  margin-top: 50px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  gap: 20px;
+}
+
+/* Common flex column */
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image upload */
+.add-img-upload p {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.add-img-upload img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border: 2px dashed #cbd5e1;
+  padding: 15px;
+  cursor: pointer;
+  border-radius: 6px;
+  background-color: #f9fafb;
+}
+.app-content {
+  display: flex;
+  background-color: #f7f8fa;
+}
+
+/* Product name */
+.add-product-name p,
+.add-product-desc p,
+.add-category p,
+.add-price p {
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.add-product-name input,
+.add-product-desc textarea,
+.add-category select,
+.add-price input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  outline: none;
+  font-size: 14px;
+}
+
+.add-product-desc textarea {
+  resize: none;
+}
+
+/* Category + price */
+.add-category-price {
+  display: flex;
+  gap: 20px;
+}
+
+.add-category,
+.add-price {
+  flex: 1;
+}
+
+/* Button */
+.add-btn {
+  width: 120px;
+  padding: 10px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.add-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .add-category-price {
+    flex-direction: column;
+  }
+
+  .add form {
+    padding: 20px;
+  }
+}

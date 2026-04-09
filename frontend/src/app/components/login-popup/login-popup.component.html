@@ -1,0 +1,57 @@
+<div class="login-popup">
+  <form (ngSubmit)="onSubmit()" class="login-popup-container">
+    <div class="login-popup-title">
+      <h2>{{ currState }}</h2>
+      <img
+        (click)="onClose()"
+        [src]="storeService.assets.cross_icon"
+        alt="close"
+      />
+    </div>
+
+    <div class="login-popup-inputs">
+      <input
+        *ngIf="currState === 'Sign Up'"
+        name="name"
+        [(ngModel)]="data.name"
+        type="text"
+        placeholder="Your name"
+        required
+      />
+
+      <input
+        name="email"
+        [(ngModel)]="data.email"
+        type="email"
+        placeholder="Your email"
+        required
+      />
+
+      <input
+        name="password"
+        [(ngModel)]="data.password"
+        type="password"
+        placeholder="Password"
+        required
+      />
+    </div>
+
+    <button type="submit">
+      {{ currState === "Sign Up" ? "Create account" : "Login" }}
+    </button>
+
+    <div class="login-popup-condition">
+      <input type="checkbox" required />
+      <p>By continuing, I agree to the terms of use & privacy policy.</p>
+    </div>
+
+    <p *ngIf="currState === 'Login'">
+      Create a new account?
+      <span (click)="currState = 'Sign Up'">Click here</span>
+    </p>
+    <p *ngIf="currState === 'Sign Up'">
+      Already have an account?
+      <span (click)="currState = 'Login'">Login here</span>
+    </p>
+  </form>
+</div>

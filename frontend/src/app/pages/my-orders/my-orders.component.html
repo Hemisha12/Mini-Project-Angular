@@ -1,0 +1,24 @@
+<div class="my-orders">
+  <h2>My Orders</h2>
+  <div class="container">
+    <div *ngFor="let order of data" class="my-orders-order">
+      <img src="assets/parcel_icon.png" alt="parcel icon" />
+
+      <p>
+        <span *ngFor="let item of order.items; let i = index">
+          {{ item.name }} x {{ item.quantity }}{{ i === order.items.length - 1 ? '' : ', ' }}
+        </span>
+      </p>
+
+      <p>₹{{ order.amount }}.00</p>
+      <p>Items: {{ order.items.length }}</p>
+
+      <p>
+        <span>&#x25cf;</span>
+        <b>{{ order.status }}</b>
+      </p>
+
+      <button>Track Order</button>
+    </div>
+  </div>
+</div>

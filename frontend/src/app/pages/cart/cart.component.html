@@ -1,0 +1,70 @@
+<div class="cart">
+  <div class="cart-items">
+    <div class="cart-items-title">
+      <p>Items</p>
+      <p>Title</p>
+      <p>Price</p>
+      <p>Quantity</p>
+      <p>Total</p>
+      <p>Remove</p>
+    </div>
+    <br />
+    <hr />
+
+    @for (item of storeService.food_list; track item._id) {
+      @if (storeService.cartItems[item._id] > 0) {
+        <div>
+          <div class="cart-items-title cart-items-item">
+            <img [src]="storeService.url + '/images/' + item.image" alt="" />
+            <p>{{ item.name }}</p>
+            <p>₹{{ item.price }}</p>
+            <p>{{ storeService.cartItems[item._id] }}</p>
+            <p>₹{{ item.price * storeService.cartItems[item._id] }}</p>
+            <p (click)="storeService.removeFromCart(item._id)" class="cross">
+              x
+            </p>
+          </div>
+          <hr />
+        </div>
+      }
+    }
+  </div>
+
+  <div class="cart-bottom">
+    <div class="cart-total">
+      <h2>Cart Totals</h2>
+      <div>
+        <div class="cart-total-details">
+          <p>Subtotal</p>
+          <p>₹{{ storeService.getTotalCartAmount() }}</p>
+        </div>
+        <hr />
+        <div class="cart-total-details">
+          <p>Delivery Fee</p>
+          <p>₹{{ storeService.getTotalCartAmount() === 0 ? 0 : 20 }}</p>
+        </div>
+        <hr />
+        <div class="cart-total-details">
+          <b>Total</b>
+          <b>
+            ₹{{
+              storeService.getTotalCartAmount() === 0
+                ? 0
+                : storeService.getTotalCartAmount() + 20
+            }}
+          </b>
+        </div>
+      </div>
+      <button (click)="proceedToCheckout()">PROCEED TO CHECKOUT</button>
+    </div>
+    <div class="cart-promocode">
+      <div>
+        <p>If you have a promo code, Enter it here</p>
+        <div class="cart-promocode-input">
+          <input type="text" placeholder="Promo Code" />
+          <button>Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
